@@ -1,3 +1,3 @@
 require("kiran.set")
-require("kiran.remap")
+require("kiran.keymaps")
 require("kiran.lazy")
