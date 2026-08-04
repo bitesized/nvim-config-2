@@ -8,6 +8,8 @@ Personal Neovim configuration using [lazy.nvim](https://github.com/folke/lazy.nv
 - Git (for lazy.nvim and plugin installs)
 - A [Nerd Font](https://www.nerdfonts.com/) set in your terminal (for statusline icons)
 - `gcc` or `clang` (for Treesitter parser compilation)
+- [ripgrep](https://github.com/BurntSushi/ripgrep) (for Telescope grep — `<leader>ps` and `<leader>s` do nothing without it)
+- A clipboard provider, **Linux only** (`clipboard = "unnamedplus"` needs one to reach the system clipboard)
 
 ## Install
 
@@ -29,13 +31,33 @@ sudo apt install neovim
 sudo pacman -S neovim
 ```
 
-### 2. Clone this config
+### 2. Install dependencies
+
+**macOS**
+```bash
+brew install ripgrep
+```
+> Clipboard works out of the box via `pbcopy`/`pbpaste`. Xcode command line tools (`xcode-select --install`) provide `clang` for Treesitter.
+
+**Ubuntu / Debian**
+```bash
+sudo apt install ripgrep build-essential xclip
+```
+> Use `wl-clipboard` instead of `xclip` on Wayland.
+
+**Arch**
+```bash
+sudo pacman -S ripgrep base-devel xclip
+```
+> Use `wl-clipboard` instead of `xclip` on Wayland.
+
+### 3. Clone this config
 
 ```bash
 git clone <your-repo-url> ~/.config/nvim
 ```
 
-### 3. Launch Neovim
+### 4. Launch Neovim
 
 ```bash
 nvim
